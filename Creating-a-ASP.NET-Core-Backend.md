@@ -1,11 +1,6 @@
-The NubeSync server framework is designed to work with a Entity Framework Core DbContext and can therefore use all the storage types supported by Entity Framework Core, such as Microsoft SQL or CosmosDb.
-
 The most common way to use the NubeSync framework is within a ASP.NET Core WebApi site, although other hosting options would be possible (such as a single process, ASP.NET classic etc.)
 
-This documentation is focused on an ASP.NET Core site using a Microsoft SQL database for storage.
-
-# Creating a ASP.NET Core Backend
-This documentation assumes that you already have a ASP.NET Core WebApi project with a working database connection via the Entity Framework Core.
+This documentation is focused on an ASP.NET Core site using a Microsoft SQL database for storage and assumes that you already have a ASP.NET Core WebApi project with a working database connection via the Entity Framework Core.
 If you're having trouble setting this up, see the docs: [https://dotnet.microsoft.com/apps/aspnet](https://dotnet.microsoft.com/apps/aspnet)
 
 The NubeSync framework is based on the client tracking all changes made to the synced data in "operations", which are pushed to the server, where they are processed to update the database.
