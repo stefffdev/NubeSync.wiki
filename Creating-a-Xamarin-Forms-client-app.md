@@ -63,7 +63,7 @@ See [https://docs.microsoft.com/en-us/ef/core/miscellaneous/cli/dotnet#other-tar
 3. Restart Visual Studio
 4. Install the nuget packages **Microsoft.EntityFrameworkCore.Design** and **Microsoft.EntityFrameworkCore.Tools**
 5. Open a console window in the directory of your shared project and create the migration:
-´´´console
+```console
 dotnet ef migrations add Initial
-´´´
+```
 This will create a folder **Migrations** in your project, you have to add a migration every time you change or add something on your DTOs. But there is no need to apply those migrations to the client database, as this is done by the NubeSync client on initialization.
