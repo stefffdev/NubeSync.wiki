@@ -1,4 +1,3 @@
-# Creating a Xamarin Forms client app
 This documentation assumes that you have a working Xamarin Forms app.
 We will add the NubeSync client framework and a SQLite storage for the offline cache.
 
