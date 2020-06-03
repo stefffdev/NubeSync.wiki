@@ -131,3 +131,5 @@ await hubConnection.StartAsync();
 3. Call the method **ConfigureSignalRAsync();** in **ContentPage_Appearing**
 
 That's it, if you run the app on multiple devices, changes made on one device should appear on the other devices almost immediatly!
+
+Mind that this is a very primitive implementation, that should be refined for the use in production, as for example a sync by a certain client also triggers a unnecessary sync on that client itself.
