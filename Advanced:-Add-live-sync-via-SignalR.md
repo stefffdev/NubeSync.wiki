@@ -87,3 +87,47 @@ namespace NubeSync.Service.Controllers
     }
 }
 ```
+
+## Add a notification listener to the Xamarin Forms client:
+1. Install the nuget package **Microsoft.AspNetCore.SignalR.Client** in all your projects
+2. Add the following method to **MainPage.xaml.cs**:
+```C#
+private async Task ConfigureSignalRAsync()
+{
+    string hubUrl = "https://localhost:5001/updateHub";
+
+    if (DeviceInfo.Platform == DevicePlatform.Android)
+    {
+        hubUrl = "https://10.0.2.2:5001/updateHub";
+    }
+
+            var hubConnection = new HubConnectionBuilder()
+               .WithUrl(hubUrl, (opts) =>
+               {
+                   opts.HttpMessageHandlerFactory = (message) =>
+                   {
+                       if (message is HttpClientHandler clientHandler2)
+                            // bypass the SSL certificate for local debugging
+                            clientHandler2.ServerCertificateCustomValidationCallback +=
+                               (sender, certificate, chain, sslPolicyErrors) => { return true; };
+                       return message;
+                   };
+               })
+               .Build();
+
+            hubConnection.Closed += async (error) =>
+            {
+                await Task.Delay(new Random().Next(0, 5) * 1000);
+                await hubConnection.StartAsync();
+            };
+
+            hubConnection.On<string, string>("Update", async (user, message) =>
+            {
+                await SyncAsync();
+            });
+await hubConnection.StartAsync();
+        }
+```
+3. Call the method **ConfigureSignalRAsync();** in **ContentPage_Appearing**
+
+That's it, if you run the app on multiple devices, changes made on one device should appear on the other devices almost immediatly!
