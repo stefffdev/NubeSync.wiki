@@ -1,0 +1,43 @@
+This documentation assumes that you have a working Xamarin Forms app.
+We will add the NubeSync client framework and a SQLite storage for the offline cache.
+
+## Add the packages
+Add the **NubeSync.Client.SQLiteStore** nuget package to all projects, including the client projects.
+
+## Create the DTO
+Similar to the server project the DTO (Data Transfer Object) contains the structure of the records to be synced with the server.
+1. Add a file **TodoItem.cs** to the project
+2. Add the following using:
+```C#
+using Nube.Client.Data;
+```
+3. Add the following content to the class:
+```C#
+public class TodoItem : NubeTable
+{
+    public string Name { get; set; }
+
+    public bool IsChecked { get; set; }
+}
+```
+
+## Let's add some UI
+Change your MainPage.xaml to look like this:
+```XAML
+
+## Create the data store
+Add the following code to your MainPage Code behind:
+```C#
+public partial class MainPage : ContentPage
+{
+    NubeSQLiteDataStore _dataStore;
+
+    public MainPage()
+    {
+        InitializeComponent();
+
+        var databasePath = Path.Combine(FileSystem.AppDataDirectory, "offline.db");
+        _dataStore = new NubeSQLiteDataStore(databasePath);
+    }
+}
+'''
