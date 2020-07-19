@@ -17,38 +17,38 @@ _nubeClient = new NubeClient(_dataStore, configuration, installationId: "<your-u
 The server has to store the InstallationId for every operation it processes:
 ```C#
 [HttpPost]
-        public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
+public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
+{
+    HttpContext.VerifyUserHasAnyAcceptedScope(_authentication.ScopeRequiredByApi);
+    var userId = _authentication.GetUserIdentifier(User);
+    var installationId = Request.GetInstallationId();
+
+    using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = _context.Database.BeginTransaction();
+
+    try
+    {
+        operations.ForEach(o =>
         {
-            HttpContext.VerifyUserHasAnyAcceptedScope(_authentication.ScopeRequiredByApi);
-            var userId = _authentication.GetUserIdentifier(User);
-            var installationId = Request.GetInstallationId();
+            o.UserId = userId;
+            o.InstallationId = installationId;
+        });
 
-            using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = _context.Database.BeginTransaction();
-
-            try
-            {
-                operations.ForEach(o =>
-                {
-                    o.UserId = userId;
-                    o.InstallationId = installationId;
-                });
-
-                await _operationService.ProcessOperationsAsync(_context, operations);
-                transaction.Commit();
-            }
-            catch (Exception ex)
-            {
-                while (ex.InnerException != null)
-                {
-                    ex = ex.InnerException;
-                }
-
-                return BadRequest(ex.Message);
-            }
-
-            await _hubContext.Clients.All.SendAsync("Update", "user", "message");
-            return Ok();
+        await _operationService.ProcessOperationsAsync(_context, operations);
+        transaction.Commit();
+    }
+    catch (Exception ex)
+    {
+        while (ex.InnerException != null)
+        {
+            ex = ex.InnerException;
         }
+
+        return BadRequest(ex.Message);
+    }
+
+    await _hubContext.Clients.All.SendAsync("Update", "user", "message");
+    return Ok();
+}
 ```
 
 When querying the database on GET requests the NubeOperationService can be utilized to filter the records before they are returned to the client:
