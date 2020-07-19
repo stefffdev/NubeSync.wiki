@@ -2,6 +2,8 @@ In a offline scenario it can easily happen, that separate clients change the sam
 When this changes are synced back to the server a conflict occurs.
 
 ## Conflict handling
+Conflict resolution is handled at the server, making changes to the resolving strategy centralized, so that they can easily be applied to all clients.
+
 The NubeSync framework resolves conflicts automatically, following the "last update wins" strategy:
 * When **separate fields were changed on the same record**, both changes are saved to the record.  
 Example: one client changes the name of the customer and another client changes the telephone number of the same customer, both changes are written to the database
