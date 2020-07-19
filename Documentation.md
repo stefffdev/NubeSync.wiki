@@ -6,6 +6,7 @@
 Working samples can be found under [https://github.com/stefffdev/NubeSync.Samples](https://github.com/stefffdev/NubeSync.Samples)
 
 ## Advanced Topics
+* [Handling Sync Conflicts](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Sync-conflicts)
 * [Don't download unnecessary records when syncing](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Don't-download-unnecessary-records-when-syncing)
 * [Add authentication with Microsoft accounts](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Add-Microsoft-Account-authentication)
 * [Live update your clients using SignalR](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Live-updates-with-SignalR)
