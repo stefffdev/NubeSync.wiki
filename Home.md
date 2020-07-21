@@ -10,3 +10,4 @@ Working samples can be found under [https://github.com/stefffdev/NubeSync.Sample
 * [Don't download unnecessary records when syncing](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Don't-download-unnecessary-records-when-syncing)
 * [Add authentication with Microsoft accounts](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Add-Microsoft-Account-authentication)
 * [Live update your clients using SignalR](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Live-updates-with-SignalR)
+* [Add custom clustered indexes to your Azure SQL tables](https://github.com/stefffdev/NubeSync/wiki/Add-a-clustered-index-to-your-database)
