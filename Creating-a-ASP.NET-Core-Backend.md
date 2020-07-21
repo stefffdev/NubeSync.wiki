@@ -1,4 +1,4 @@
-The most common way to create a NubeSync backend is via a ASP.NET Core WebApi site, although other hosting options would be possible (such as a single process, ASP.NET classic etc.)
+The common way to create a NubeSync backend is via a ASP.NET Core WebApi site, although other hosting options would be possible (such as a single process, ASP.NET classic etc.)
 
 This documentation is focused on an ASP.NET Core site using a Microsoft SQL database for storage and assumes that you already have a ASP.NET Core WebApi project with a working database connection.
 If you're having trouble setting this up, see the docs: [https://dotnet.microsoft.com/apps/aspnet](https://dotnet.microsoft.com/apps/aspnet)
