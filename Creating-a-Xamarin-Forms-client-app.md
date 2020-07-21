@@ -4,7 +4,7 @@ We will add the NubeSync client framework and a SQLite storage for the offline c
 You can download the complete source code for this sample here: [https://github.com/stefffdev/NubeSync.Samples/tree/master/Clients/Xamarin.Forms/NubeSync.Mobile](https://github.com/stefffdev/NubeSync.Samples/tree/master/Clients/Xamarin.Forms/NubeSync.Mobile)
 
 ## Add the packages
-Add the **NubeSync.Client.SQLiteStore** nuget package to all projects, including the client projects.
+Add the **NubeSync.Client.SQLiteStore** nuget package to all projects, including the platform projects.
 
 ## Create the DTO
 Similar to the server project the DTO (Data Transfer Object) contains the structure of the records to be synced with the server.
@@ -79,8 +79,6 @@ using Xamarin.Forms;
 
 namespace NubeSync.Mobile
 {
-    // Learn more about making custom code visible in the Xamarin.Forms previewer
-    // by visiting https://aka.ms/xamarinforms-previewer
     [DesignTimeVisible(false)]
     public partial class MainPage : ContentPage
     {
