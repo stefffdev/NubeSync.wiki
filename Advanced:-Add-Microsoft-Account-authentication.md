@@ -9,4 +9,5 @@
 4. Uncomment the // UNCOMMENT THIS IF YOU WANT TO ACTIVATE AUTHENTICATION code in the server project
 
 ## Add authentication on the client side
-Integrate the client auth workflow as described here [https://geeks.ms/xamarinteam/2019/07/30/use-microsoft-authentication-librarymsal-in-xamarin-forms/](https://geeks.ms/xamarinteam/2019/07/30/use-microsoft-authentication-librarymsal-in-xamarin-forms/)
+Integrate the client auth workflow as described here:  
+[https://geeks.ms/xamarinteam/2019/07/30/use-microsoft-authentication-librarymsal-in-xamarin-forms/](https://geeks.ms/xamarinteam/2019/07/30/use-microsoft-authentication-librarymsal-in-xamarin-forms/)
