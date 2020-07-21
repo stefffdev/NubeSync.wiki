@@ -1,4 +1,4 @@
-To add records in a offline scenario, every added record needs a unique id.
+To add records in an offline scenario, every added record needs a unique id.
 This is not possible when using integer values as keys, so GUID ids are used.
 
 Because Azure SQL mirrors your database to multiple servers a **clustered index** is required to do that in a effective way, see [https://azure.microsoft.com/en-us/blog/why-do-i-need-a-clustered-index/](https://azure.microsoft.com/en-us/blog/why-do-i-need-a-clustered-index/) for more information.
