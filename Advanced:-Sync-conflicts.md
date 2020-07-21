@@ -1,4 +1,4 @@
-In a offline scenario it can easily happen, that separate clients change the same record on different devices.
+In an offline scenario it can easily happen, that separate clients change the same record on different devices.
 When this changes are synced back to the server a conflict occurs.
 
 ## Conflict handling
