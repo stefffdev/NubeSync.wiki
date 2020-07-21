@@ -1,6 +1,6 @@
 When a client syncs changes to the server, the server marks these records as "changed" by setting the ServerUpdatedAt field, so that clients, that perform an incremental sync only download records changed since the last sync.
 
-However, when the client which just pushed those changes does not need to download this records, because it already has the latest version in the local storage.
+However, the client that just pushed those changes does not need to download this records, because it already has the latest version in the local storage.
 
 Therefore which every sync a "InstallationId" can be passed to the server, the server then only returns records that where changed by a different InstallationId.
 
