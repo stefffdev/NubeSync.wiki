@@ -178,3 +178,6 @@ namespace NubeSync.Mobile
     }
 }
 ```
+
+## That's it!
+Run both your server and client app and add some records. On sync those records should be persisted to the server database.
