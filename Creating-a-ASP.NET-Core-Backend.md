@@ -83,12 +83,12 @@ public class OperationsController : ControllerBase
 }
 ```
 
-What that code does is read all operations the client posts and update the database accordingly.
-All this is done inside a transaction, which means that either all operations succeed or all operations fail. This is so that not only some changes get applied, or even worse only modified operations get applied, but not the initial add operation of this record.
+What that code does is read all operations the client posted and updates the database accordingly.
+All this is done inside a transaction, which means that either all posted operations succeed or all operations fail. This is so that not only some changes get applied, or even worse only modified operations get applied, but not the initial add operation of this record.
 
 
 ## Add the TodoItem controller
-Clients should not only push their changes to the server, but also receive all items, that have changed since the last sync.
+Clients should not only push their changes to the server, but also receive all items that have changed since the last sync.
 1. Create a new file **TodoItemsController.cs** in the **Controllers** folder
 2. Change the class to:
 ```C#
@@ -119,7 +119,7 @@ public class TodoItemsController : ControllerBase
     }
 }
 ```
-All we do here is return all the items that have a **ServerUpdatedAt** timestamp later than the timestamp the client sent. This is necessary to implement an **incremental sync** where the client only receives records that were changed since the last sync.
+All we do here is return the items that have a **ServerUpdatedAt** timestamp later than the timestamp the client sent. This is necessary to implement an **incremental sync** where the client only receives records that were changed since the last sync.
 If the client does not include a timestamp in the request all records are returned.
 
 
