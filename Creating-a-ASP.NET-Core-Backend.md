@@ -47,39 +47,39 @@ using Nube.Server.Data;
 ```
 3. Change the class to:
 ```C#
-    [ApiController]
-    [Route("[controller]")]
-    public class OperationsController : ControllerBase
+[ApiController]
+[Route("[controller]")]
+public class OperationsController : ControllerBase
+{
+    private readonly DataContext _context;
+    private readonly IOperationService _operationService;
+
+    public OperationsController(
+        DataContext context,
+        IOperationService operationService)
     {
-        private readonly DataContext _context;
-        private readonly IOperationService _operationService;
-
-        public OperationsController(
-            DataContext context,
-            IOperationService operationService)
-        {
-            _context = context;
-            _operationService = operationService;
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
-        {
-            using var transaction = _context.Database.BeginTransaction();
-
-            try
-            {
-                await _operationService.ProcessOperationsAsync(_context, operations);
-                transaction.Commit();
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-
-            return Ok();
-        }
+        _context = context;
+        _operationService = operationService;
     }
+
+    [HttpPost]
+    public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
+    {
+        using var transaction = _context.Database.BeginTransaction();
+
+        try
+        {
+            await _operationService.ProcessOperationsAsync(_context, operations);
+            transaction.Commit();
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+
+        return Ok();
+    }
+}
 ```
 
 What that code does is read all operations the client posts and update the database accordingly.
