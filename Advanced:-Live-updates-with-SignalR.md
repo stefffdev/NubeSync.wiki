@@ -66,24 +66,23 @@ namespace NubeSync.Service.Controllers
             _hubContext = hubContext;
         }
 
-        [HttpPost]
-        public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
+    [HttpPost]
+    public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
+    {
+        using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = _context.Database.BeginTransaction();
+
+        try
         {
-            using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = _context.Database.BeginTransaction();
-
-            try
-            {
-                await _operationService.ProcessOperationsAsync(_context, operations);
-                transaction.Commit();
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
-
-            await _hubContext.Clients.All.SendAsync("Update", "user", "message");
-            return Ok();
+            await _operationService.ProcessOperationsAsync(_context, operations);
+            transaction.Commit();
         }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+
+        await _hubContext.Clients.All.SendAsync("Update", "user", "message");
+        return Ok();
     }
 }
 ```
@@ -101,19 +100,18 @@ private async Task ConfigureSignalRAsync()
         hubUrl = "https://10.0.2.2:5001/updateHub";
     }
 
-            var hubConnection = new HubConnectionBuilder()
-               .WithUrl(hubUrl, (opts) =>
-               {
-                   opts.HttpMessageHandlerFactory = (message) =>
-                   {
-                       if (message is HttpClientHandler clientHandler2)
-                            // bypass the SSL certificate for local debugging
-                            clientHandler2.ServerCertificateCustomValidationCallback +=
-                               (sender, certificate, chain, sslPolicyErrors) => { return true; };
-                       return message;
-                   };
-               })
-               .Build();
+    var hubConnection = new HubConnectionBuilder()
+        .WithUrl(hubUrl, (opts) =>
+        {
+            opts.HttpMessageHandlerFactory = (message) =>
+            {
+                if (message is HttpClientHandler clientHandler2)
+                    // bypass the SSL certificate for local debugging
+                    clientHandler2.ServerCertificateCustomValidationCallback +=
+                        (sender, certificate, chain, sslPolicyErrors) => { return true; };
+                   return message;
+                };
+            }).Build();
 
             hubConnection.Closed += async (error) =>
             {
@@ -125,8 +123,10 @@ private async Task ConfigureSignalRAsync()
             {
                 await SyncAsync();
             });
-await hubConnection.StartAsync();
+            
+            await hubConnection.StartAsync();
         }
+}
 ```
 3. Call the method **ConfigureSignalRAsync();** in **ContentPage_Appearing**
 
