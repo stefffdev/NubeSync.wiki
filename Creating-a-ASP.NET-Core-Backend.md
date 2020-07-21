@@ -20,6 +20,7 @@ public void ConfigureServices(IServiceCollection services)
 ```C#
 public DbSet<NubeOperation> Operations { get; set; }
 ```
+That is necessary because the server stores every client operations for resolving sync conflicts.
 
 ## Add your DTOs
 The DTO (Data Transfer Object) is a class that represents the data you want to sync to the clients.
