@@ -3,6 +3,9 @@ The common way to create a NubeSync backend is via a ASP.NET Core WebApi site, a
 This documentation is focused on an ASP.NET Core site using a Microsoft SQL database for storage and assumes that you already have a ASP.NET Core WebApi project with a working database connection.
 If you're having trouble setting this up, see the docs: [https://dotnet.microsoft.com/apps/aspnet](https://dotnet.microsoft.com/apps/aspnet)
 
+You can download the complete source code for this sample here:  
+[https://github.com/stefffdev/NubeSync.Samples/tree/master/Backend/NubeSync.Service](https://github.com/stefffdev/NubeSync.Samples/tree/master/Backend/NubeSync.Service)
+
 When using the NubeSync framework the client tracks all changes made to the database as *operations*, which are then pushed to the server, where they are processed to update the database.
 
 ## Add the NubeSync framework
