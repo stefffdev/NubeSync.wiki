@@ -1,4 +1,4 @@
-When a client pushes its changes to the server, all other clients can be notified via SignalR.
+When a client pushes its changes to the server, all other clients can be notified via SignalR to trigger a sync, which gives the user a "realtime" experience when updating data.
 
 The payload in this notification can be kept very simple, as the notification only triggers a sync on the client.
 
