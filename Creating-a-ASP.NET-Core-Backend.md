@@ -127,3 +127,5 @@ If the client does not include a timestamp in the request all records are return
 
 
 That is all that has to be done at the server side.
+
+Have a look at the samples repository to find a fully functional sample [https://github.com/stefffdev/NubeSync.Samples/tree/master/Backend/NubeSync.Service](https://github.com/stefffdev/NubeSync.Samples/tree/master/Backend/NubeSync.Service)
