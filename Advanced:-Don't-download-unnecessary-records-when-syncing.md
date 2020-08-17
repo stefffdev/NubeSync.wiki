@@ -23,8 +23,6 @@ public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operati
     var userId = _authentication.GetUserIdentifier(User);
     var installationId = Request.GetInstallationId();
 
-    using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = _context.Database.BeginTransaction();
-
     try
     {
         operations.ForEach(o =>
@@ -34,7 +32,6 @@ public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operati
         });
 
         await _operationService.ProcessOperationsAsync(_context, operations);
-        transaction.Commit();
     }
     catch (Exception ex)
     {
@@ -46,7 +43,6 @@ public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operati
         return BadRequest(ex.Message);
     }
 
-    await _hubContext.Clients.All.SendAsync("Update", "user", "message");
     return Ok();
 }
 ```
