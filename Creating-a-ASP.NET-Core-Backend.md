@@ -46,8 +46,9 @@ public DbSet<TodoItem> TodoItems { get; set; }
 1. Create a new file **OperationsController.cs** in the **Controllers** folder
 2. Add the following usings to the file:
 ```C#
-using Nube.Server;
-using Nube.Server.Data;
+using NubeSync.Core;
+using NubeSync.Server;
+using NubeSync.Server.Data;
 ```
 3. Change the class to:
 ```C#
@@ -69,12 +70,9 @@ public class OperationsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
     {
-        using var transaction = _context.Database.BeginTransaction();
-
         try
         {
             await _operationService.ProcessOperationsAsync(_context, operations);
-            transaction.Commit();
         }
         catch (Exception ex)
         {
