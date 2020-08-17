@@ -69,12 +69,9 @@ namespace NubeSync.Service.Controllers
     [HttpPost]
     public async Task<IActionResult> PostOperationsAsync(List<NubeOperation> operations)
     {
-        using Microsoft.EntityFrameworkCore.Storage.IDbContextTransaction transaction = _context.Database.BeginTransaction();
-
         try
         {
             await _operationService.ProcessOperationsAsync(_context, operations);
-            transaction.Commit();
         }
         catch (Exception ex)
         {
