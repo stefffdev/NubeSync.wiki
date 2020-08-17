@@ -17,11 +17,11 @@ protected override void OnModelCreating(ModelBuilder modelBuilder)
     // this should be done for every table!
 
     // the guid id should not be the clustered index
-    modelBuilder.Entity<NubeOperation>().HasKey(e => e.Id).IsClustered(false);
+    modelBuilder.Entity<NubeServerOperation>().HasKey(e => e.Id).IsClustered(false);
 
     // add a ClusteredIndex column with auto-generated values
-    modelBuilder.Entity<NubeOperation>().HasIndex(e => e.ClusteredIndex).IsClustered();
-    modelBuilder.Entity<NubeOperation>().Property(e => e.ClusteredIndex).ValueGeneratedOnAdd();
+    modelBuilder.Entity<NubeServerOperation>().HasIndex(e => e.ClusteredIndex).IsClustered();
+    modelBuilder.Entity<NubeServerOperation>().Property(e => e.ClusteredIndex).ValueGeneratedOnAdd();
     
     modelBuilder.Entity<TodoItem>().HasKey(e => e.Id).IsClustered(false);
     modelBuilder.Entity<TodoItem>().HasIndex(e => e.ClusteredIndex).IsClustered();
