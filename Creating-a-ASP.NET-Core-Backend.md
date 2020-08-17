@@ -4,7 +4,7 @@ This documentation is focused on an ASP.NET Core site using a Microsoft SQL data
 If you're having trouble setting this up, see the docs: [https://dotnet.microsoft.com/apps/aspnet](https://dotnet.microsoft.com/apps/aspnet)
 
 You can download the complete source code for this sample here:  
-[https://github.com/stefffdev/NubeSync.Samples/tree/master/Backend/NubeSync.Service](https://github.com/stefffdev/NubeSync.Samples/tree/master/Backend/NubeSync.Service)
+[https://github.com/stefffdev/NubeSync/tree/master/samples/Backend/NubeSync.Service](https://github.com/stefffdev/NubeSync/tree/master/samples/Backend/NubeSync.Service)
 
 When using the NubeSync framework the client tracks all changes made to the database as *operations*, which are then pushed to the server, where they are processed to update the database.
 
