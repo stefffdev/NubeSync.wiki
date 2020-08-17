@@ -1,7 +1,7 @@
 This documentation assumes that you have a working Xamarin Forms app.
 We will add the NubeSync client framework and a SQLite storage for the offline cache.
 
-You can download the complete source code for this sample here: [https://github.com/stefffdev/NubeSync.Samples/tree/master/Clients/Xamarin.Forms/NubeSync.Mobile](https://github.com/stefffdev/NubeSync.Samples/tree/master/Clients/Xamarin.Forms/NubeSync.Mobile)
+You can download the complete source code for this sample here: [https://github.com/stefffdev/NubeSync/tree/master/samples/Clients/Xamarin.Forms/NubeSync.Mobile](https://github.com/stefffdev/NubeSync/tree/master/samples/Clients/Xamarin.Forms/NubeSync.Mobile)
 
 ## Add the packages
 Add the **NubeSync.Client.SQLiteStore** nuget package to all projects, including the platform projects.
@@ -179,5 +179,5 @@ namespace NubeSync.Mobile
 }
 ```
 
-## That's it!
+## Done!
 Run both your server and client app and add some records. On sync those records should be persisted to the server database.
