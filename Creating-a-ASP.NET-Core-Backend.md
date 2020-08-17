@@ -21,7 +21,7 @@ public void ConfigureServices(IServiceCollection services)
 ```
 3. Add a table for the operations in your DbContext:
 ```C#
-public DbSet<NubeOperation> Operations { get; set; }
+public DbSet<NubeServerOperation> Operations { get; set; }
 ```
 That is necessary because the server stores every client operations for resolving sync conflicts.
 
@@ -29,7 +29,7 @@ That is necessary because the server stores every client operations for resolvin
 The DTO (Data Transfer Object) is a class that represents the data you want to sync to the clients.
 1. Create a file **TodoItem.cs** in your project and derive it from **NubeTable**:
 ```C#
-public class TodoItem : NubeTable
+public class TodoItem : NubeServerTable
 {
     public string Name { get; set; }
 
