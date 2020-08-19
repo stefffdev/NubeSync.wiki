@@ -9,28 +9,6 @@ This opens up the possibility to implement all kinds of other clients, like repo
 # Server Side
 It is assumed that you already integrated NubeSync into an ASP.NET core WebApi project, if not please have a look at [https://github.com/stefffdev/NubeSync/wiki/Creating-a-ASP.NET-Core-Backend](https://github.com/stefffdev/NubeSync/wiki/Creating-a-ASP.NET-Core-Backend).
 
-## Enable CORS
-By default WebApis only allow requests coming from the same "origin" (that means the same domain). 
-But since our Blazor app will be hosted under a different domain (at least while being developed), the server has to allow cross-origin requests, for more information on CORS see [https://docs.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-3.1](https://docs.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-3.1).
-
-1. In the **ConfigureServices** method of the **Startup.cs** file add the following:
-```C#
-services.AddCors(o => o.AddPolicy("AllowedOrigins", builder =>
-{
-    builder.AllowAnyOrigin()
-           .AllowAnyMethod()
-           .AllowAnyHeader();
-}));
-```
-
-2. In the **Configure** method of the same file add:
-```C#
-app.UseCors("AllowedOrigins");
-```
-Mind that this has to be added before **app.UseAuthentication();**!
-
-This allows all calls from all origins.
-
 ## Register the IChangeTracker service
 In the **Startup.cs** file register the following service from the namespace **NubeSync.Core**:
 ```C#
