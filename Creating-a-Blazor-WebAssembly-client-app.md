@@ -1,7 +1,7 @@
 # Introduction
 To complement our mobile app we will create a NubeSync compatible Blazor WebAssembly application.
 
-The web app does not implement offline sync but will work with the database in a way that ensures that offline sync on the mobile counterparts will work flawlessly.
+The Blazor client does not implement offline sync, but will work in a way that ensures that offline sync on the mobile counterparts will work flawlessly.
 
 The Blazor client will communicate with the server via standard REST calls, the server will then process the database operations in a way that ensures that incremental sync works for the offline mobile clients by creating the operation history.
 This opens up the possibility to implement all kinds of other clients, like reporting services or IOT devices - since all the client has to be capable of is making http calls!
