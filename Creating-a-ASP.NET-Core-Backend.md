@@ -40,7 +40,11 @@ public class TodoItem : NubeServerTable
 ```C#
 public DbSet<TodoItem> TodoItems { get; set; }
 ```
-3. Create the migrations for the added table and apply them to your database
+3. Create the migrations for the added table and apply them to your database by running the following commands:
+```CLI
+dotnet ef migrations add Initial
+dotnet ef database update
+```
 
 ## Add the Operations controller
 1. Create a new file **OperationsController.cs** in the **Controllers** folder
