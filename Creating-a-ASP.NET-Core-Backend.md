@@ -115,7 +115,7 @@ public class TodoItemsController : ControllerBase
         }
         else
         {
-            return await _context.TodoItems.ToListAsync();
+            return await _context.TodoItems.Where(i => !i.DeletedAt.HasValue).ToListAsync();
         }
     }
 }
