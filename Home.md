@@ -1,6 +1,7 @@
 ## Getting Started
 1. [Creating a ASP.NET Core Backend](https://github.com/stefffdev/NubeSync/wiki/Creating-a-ASP.NET-Core-Backend)
 2. [Creating a Xamarin.Forms Client app](https://github.com/stefffdev/NubeSync/wiki/Creating-a-Xamarin-Forms-client-app)
+3. [Creating a Blazor WebAssembly Client](https://github.com/stefffdev/NubeSync/wiki/Creating-a-Blazor-WebAssembly-client-app)
 
 ## Samples
 Working samples can be found under [https://github.com/stefffdev/NubeSync.Samples](https://github.com/stefffdev/NubeSync.Samples)
