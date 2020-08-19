@@ -15,6 +15,6 @@ services.AddCors(o => o.AddPolicy("AllowedOrigins", builder =>
 ```C#
 app.UseCors("AllowedOrigins");
 ```
-Mind that this has to be added before **app.UseAuthentication();**!
+Mind that this has to be added before **app.UseAuthentication();**
 
 This allows all calls from all origins.
