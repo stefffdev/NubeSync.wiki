@@ -31,6 +31,12 @@ Mind that this has to be added before **app.UseAuthentication();**!
 
 This allows all calls from all origins.
 
+## Register the IChangeTracker service
+In the **Startup.cs** file register the following service from the namespace **NubeSync.Core**:
+```C#
+services.AddTransient<IChangeTracker, ChangeTracker>();
+```
+
 ## Implement CRUD in the TodoItemsController
 The idea here is that the server exposes standard CRUD methods to the client and internally translates create/update/delete requests to operations and process them via the OperationService - just like with operations that come from a offline client.
 This ensures that all the operation history necessary for offline clients to be fully functional are generated.
