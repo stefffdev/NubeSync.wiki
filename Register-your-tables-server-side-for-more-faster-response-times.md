@@ -1,17 +1,14 @@
 When the server is processing operations posted from the client the database table has to be resolved at runtime using reflection, which impacts performance.
+When a new record has to be created this is also done via reflection.
 
-Therefore all database tables can be registered at startup, so the types can be easily looked up in a dictionary and the assemblies do not have to be queried for a matching type.
+But all database tables can be registered at creation of the OperationService, so now more reflection is involved when creating new items or finding the Type of the operations.
 
 ```C#
 public void ConfigureServices(IServiceCollection services)
 {
     ...
-    var nubeTableTypes = new Dictionary<string, Type>
-    {
-        { nameof(TodoItem), typeof(TodoItem) }
-    };   
     
-    services.AddTransient<IOperationService>(s => new OperationService(nubeTableTypes));
+    services.AddSingleton<IOperationService>(s => new OperationService(typeof(TodoItem)));
     
     ...
 }
