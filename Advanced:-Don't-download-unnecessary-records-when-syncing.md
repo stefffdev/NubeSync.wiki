@@ -2,16 +2,10 @@ When a client syncs changes to the server, the server marks these records as "ch
 
 However, the client that just pushed those changes does not need to download this records, because it already has the latest version in the local storage.
 
-Therefore which every sync a "InstallationId" can be passed to the server, the server then only returns records that where changed by a different InstallationId.
+Therefore which every sync a "InstallationId" is passed to the server, so that the server can be configured to only returns records that where changed by a different InstallationId.
 
-The InstallationId has to be unique "per installation", that means every time the app is installed a unique guid should be created and persisted in the local storage.
+The InstallationId is unique "per installation" and is stored in the clients database.
 We cannot use the user id for this, as one user could possibly install the same app on multiple devices and have different local caches on each device.
-
-## Setup the InstallationId on the client
-Simply pass the InstallationId to the NubeClient on creation:
-```C#
-_nubeClient = new NubeClient(_dataStore, configuration, installationId: "<your-unique-id>");
-```
 
 ## Setup the InstallationId on the server
 The server has to store the InstallationId for every operation it processes:
