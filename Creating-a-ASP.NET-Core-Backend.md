@@ -15,10 +15,11 @@ When using the NubeSync framework the client tracks all changes made to the data
 public void ConfigureServices(IServiceCollection services)
 {
     ...
-
-    services.AddTransient<IOperationService, OperationService>();
+    services.AddTransient<IOperationService>(s => new OperationService(typeof(TodoItem)));
 }
 ```
+Every type that you want to sync has to be registered with the OperationService, this makes the sync process faster since it uses less reflection.
+
 3. Add a table for the operations in your DbContext:
 ```C#
 public DbSet<NubeServerOperation> Operations { get; set; }
