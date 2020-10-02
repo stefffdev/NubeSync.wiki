@@ -8,8 +8,8 @@ Working samples can be found under [https://github.com/stefffdev/NubeSync.Sample
 
 ## Advanced Topics
 * [Handling Sync Conflicts](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Sync-conflicts)
-* [Don't download unnecessary records when syncing](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Don't-download-unnecessary-records-when-syncing)
-* [Add authentication with Microsoft accounts](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Add-Microsoft-Account-authentication)
-* [Live update your clients using SignalR](https://github.com/stefffdev/NubeSync/wiki/Advanced:-Live-updates-with-SignalR)
+* [Don't download unnecessary records when syncing](https://github.com/stefffdev/NubeSync/wiki/Don't-download-unnecessary-records-when-syncing)
+* [Add authentication with Microsoft accounts](https://github.com/stefffdev/NubeSync/wiki/Add-Microsoft-Account-authentication)
+* [Live update your clients using SignalR](https://github.com/stefffdev/NubeSync/wiki/Live-updates-with-SignalR)
 * [Add custom clustered indexes to your Azure SQL tables](https://github.com/stefffdev/NubeSync/wiki/Add-a-clustered-index-to-your-database)
 * [Register your tables server side for more faster response times](https://github.com/stefffdev/NubeSync/wiki/Register-your-tables-server-side-for-more-faster-response-times)
