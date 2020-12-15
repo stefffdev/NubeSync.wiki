@@ -1,3 +1,7 @@
+### UPDATE 2020-12-15: 
+**Using this feature in production can be problematic, as it relies on a full history of all operations - making a cleanup of older operations impossible. It is not recommended to implement this feature, as the advantages do not outweigh the complications this implies.**
+
+<br/>
 When a client syncs changes to the server, the server marks these records as "changed" by setting the ServerUpdatedAt field, so that clients, that perform an incremental sync only download records changed since the last sync.
 
 However, the client that just pushed those changes does not need to download this records, because it already has the latest version in the local storage.
