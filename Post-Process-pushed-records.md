@@ -1,5 +1,5 @@
 Sometimes some post-processing has to be done on records that were pushed from the client.
-For that Purpose ** PostOperationsAsync** returns a list of tuples, that contain the record that was changed, created or deleted as well as the OperationType that triggered the change.
+For that Purpose **PostOperationsAsync** returns a list of tuples, that contain the record that was changed, created or deleted as well as the OperationType that triggered the change.
 
 ## Sample
 ```C#
