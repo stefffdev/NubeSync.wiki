@@ -11,4 +11,4 @@ Working samples can be found under [https://github.com/stefffdev/NubeSync.Sample
 * [Add authentication with Microsoft accounts](https://github.com/stefffdev/NubeSync/wiki/Add-Microsoft-Account-authentication)
 * [Live update your clients using SignalR](https://github.com/stefffdev/NubeSync/wiki/Live-updates-with-SignalR)
 * [Add custom clustered indexes to your Azure SQL tables](https://github.com/stefffdev/NubeSync/wiki/Add-a-clustered-index-to-your-database)
-* [Register your tables server side for faster response times](https://github.com/stefffdev/NubeSync/wiki/Register-your-tables-server-side-for-more-faster-response-times)
+* [Register your tables server side for faster response times](https://github.com/stefffdev/NubeSync/wiki/Register-your-tables-server-side-for-faster-response-times)
