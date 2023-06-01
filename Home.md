@@ -4,7 +4,7 @@
 3. [Creating a Blazor WebAssembly Client](https://github.com/stefffdev/NubeSync/wiki/Creating-a-Blazor-WebAssembly-client-app)
 
 ## Samples
-Working samples can be found under [https://github.com/stefffdev/NubeSync.Samples](https://github.com/stefffdev/NubeSync.Samples)
+Working samples can be found under [https://github.com/stefffdev/NubeSync/tree/master/samples](https://github.com/stefffdev/NubeSync/tree/master/samples)
 
 ## Advanced Topics
 * [Handling Sync Conflicts](https://github.com/stefffdev/NubeSync/wiki/Sync-conflicts)
